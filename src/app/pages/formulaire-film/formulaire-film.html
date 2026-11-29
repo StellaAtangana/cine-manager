@@ -1,0 +1,54 @@
+<h1>Ajouter un film</h1>
+
+<form (ngSubmit)="ajouter()" #filmForm="ngForm">
+
+  <div class="form-group">
+    <label for="titre">Titre</label>
+    <input
+      id="titre"
+      [(ngModel)]="nouveauFilm.titre"
+      name="titre"
+      placeholder="Titre du film"
+      required
+    >
+  </div>
+
+  <div class="form-group">
+    <label for="realisateur">Réalisateur</label>
+    <input
+      id="realisateur"
+      [(ngModel)]="nouveauFilm.realisateur"
+      name="realisateur"
+      placeholder="Nom du réalisateur"
+      required
+    >
+  </div>
+
+  <div class="form-group">
+    <label for="description">Description</label>
+    <textarea
+      id="description"
+      [(ngModel)]="nouveauFilm.description"
+      name="description"
+      rows="5"
+      required
+    ></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="imageUrl">URL de l'affiche</label>
+    <input
+      id="imageUrl"
+      type="url"
+      [(ngModel)]="nouveauFilm.imageUrl"
+      name="imageUrl"
+      placeholder="https://..."
+      required
+    >
+  </div>
+
+  <button type="submit" [disabled]="filmForm.invalid">
+    Ajouter le film
+  </button>
+
+</form>

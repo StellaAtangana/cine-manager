@@ -1,0 +1,30 @@
+<h1>Catalogue de films</h1>
+
+<button routerLink="/ajouter">
+  Ajouter un film
+</button>
+
+<div class="movie-grid">
+  @for (f of films; track f.id) {
+    <div class="movie-card">
+
+      <img
+        [src]="f.imageUrl"
+        [alt]="f.titre"
+        width="300"
+        height="200"
+      >
+
+      <h3>{{ f.titre }}</h3>
+      <p>{{ f.realisateur }}</p>
+      <p>{{ f.description }}</p>
+
+      <button (click)="supprimer(f.id!)">
+        Supprimer
+      </button>
+
+    </div>
+  } @empty {
+    <p>Aucun film disponible.</p>
+  }
+</div>
